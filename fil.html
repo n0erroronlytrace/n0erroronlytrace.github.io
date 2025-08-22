@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Floating In Love – noerroronlytrace</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    /* NAV BAR */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      background-color: white;
+      box-sizing: border-box;
+      z-index: 1000;
+    }
+
+    .logo {
+      height: 23px;
+      width: auto;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-button {
+      background: none;
+      border: none;
+      font-family: Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #000;
+      padding: 10px 15px;
+      transition: opacity 0.3s;
+    }
+
+    .nav-button:hover {
+      opacity: 0.7;
+    }
+
+    /* CONTENT AREA */
+    .content {
+      margin-top: 120px;
+      padding: 20px;
+    }
+
+    .title-container {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .project-title {
+      font-family: "Suisse Int'l Bold", Helvetica, Arial, sans-serif;
+      font-size: 36px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 0;
+    }
+
+    .project-tools {
+      font-family: "Suisse Int'l Bold", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .title-line {
+      border: none;
+      border-top: 1px solid rgba(0, 0, 0, 0.3);
+      margin: 20px 0;
+      width: 100%;
+    }
+
+    /* IMAGE GALLERY */
+    .gallery-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .gallery-image {
+      width: 80%;
+      max-width: 600px;
+      height: auto;
+      display: block;
+      border: 1px solid #ccc;
+    }
+
+    .description {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      color: #000;
+      margin-top: 15px;
+      max-width: 600px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <div class="header">
+    <img src="photosformain/noerroronlytracelogo transparent.png" alt="noerroronlytrace Logo" class="logo" />
+    
+    <div class="nav-center">
+      <button class="nav-button" onclick="window.location.href='main.html'">Home</button>
+      <button class="nav-button" onclick="window.location.href='formwithoutvoice.html'">FORMWITHOUTVOICE</button>
+    </div>
+
+    <button class="nav-button" onclick="window.location.href='contact.html'">Contact</button>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="content">
+    <div class="title-container">
+      <h1 class="project-title">Floating In Love</h1>
+      <span class="project-tools">Photoshop and Illustrator</span>
+    </div>
+    <hr class="title-line">
+
+    <!-- IMAGE GALLERY -->
+    <div class="gallery-container">
+      <img src="photosformain/14.JPG" id="galleryImage" class="gallery-image" alt="Gallery Image">
+      <p class="description">
+        In this piece, a lone figure drifts above the city skyline. Rather than the cliche of falling in love, this image captures its opposite, “floating in love”. I wanted to emphasize that the concept reflects a paradox, while some might interpret the act of drifting away, but here it embodies emotional elevation. Suggesting that love can lift us from the wright of the everyday and carry us somewhere where we have never reached alone.
+      </p>
+    </div>
+  </div>
+
+  <!-- JS TO ROTATE IMAGES -->
+  <script>
+    const imageFiles = [
+      "photosformain/14.JPG",
+      "photosformain/15.JPG",
+      "photosformain/16.JPG"
+    ];
+
+    let currentIndex = 0;
+    const galleryImage = document.getElementById("galleryImage");
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % imageFiles.length;
+      galleryImage.src = imageFiles[currentIndex];
+    }, 2000);
+  </script>
+
+</body>
+</html>

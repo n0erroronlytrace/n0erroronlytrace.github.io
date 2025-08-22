@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Still In Motion – noerroronlytrace</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    /* NAV BAR */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      background-color: white;
+      box-sizing: border-box;
+      z-index: 1000;
+    }
+
+    .logo {
+      height: 23px;
+      width: auto;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-button {
+      background: none;
+      border: none;
+      font-family: Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #000;
+      padding: 10px 15px;
+      transition: opacity 0.3s;
+    }
+
+    .nav-button:hover {
+      opacity: 0.7;
+    }
+
+    /* TITLE SECTION */
+    .content {
+      margin-top: 120px;
+      padding: 20px;
+    }
+
+    .title-container {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .project-title {
+      font-family: "Suisse Int'l Bold", Helvetica, Arial, sans-serif;
+      font-size: 36px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 0;
+    }
+
+    .project-tools {
+      font-family: "Suisse Int'l Bold", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .title-line {
+      border: none;
+      border-top: 1px solid rgba(0, 0, 0, 0.3);
+      margin: 20px 0;
+      width: 100%;
+    }
+
+    /* ROTATING IMAGE GALLERY */
+    .gallery-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .gallery-image {
+      width: 80%;
+      max-width: 600px;
+      height: auto;
+      display: block;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <div class="header">
+    <img src="photosformain/noerroronlytracelogo transparent.png" alt="noerroronlytrace Logo" class="logo" />
+    
+    <div class="nav-center">
+      <button class="nav-button" onclick="window.location.href='main.html'">Home</button>
+      <button class="nav-button" onclick="window.location.href='dearth.html'">DEARTH</button>
+    </div>
+
+    <button class="nav-button" onclick="window.location.href='contact.html'">Contact</button>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="content">
+    <div class="title-container">
+      <h1 class="project-title">One More Step</h1>
+      <span class="project-tools">Photoshop and Illustrator</span>
+    </div>
+    <hr class="title-line">
+
+    <!-- IMAGE GALLERY -->
+    <div class="gallery-container">
+      <img src="photosformain/64.JPG" id="galleryImage" class="gallery-image" alt="Gallery Image">
+    </div>
+  </div>
+
+  <!-- JS TO ROTATE IMAGES -->
+  <script>
+    const imageFiles = [
+      "photosformain/64.JPG",
+      "photosformain/65.JPG",
+      "photosformain/66.JPG",
+      "photosformain/67.JPG",
+      "photosformain/68.JPG",
+      "photosformain/69.JPG",
+      "photosformain/70.JPG"
+    ];
+
+    let currentIndex = 0;
+    const galleryImage = document.getElementById("galleryImage");
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % imageFiles.length;
+      galleryImage.src = imageFiles[currentIndex];
+    }, 2000); // Change every 2 seconds
+  </script>
+
+</body>
+</html>
+
+    <!-- IMAGE GALLERY -->
+    <div class="gallery-container">
+      <div>
+        <p style="
+          font-family: Helvetica, Arial, sans-serif;
+          font-size: 12px;
+          color: #000;
+          margin-top: 10px;
+          max-width: 600px;
+          text-align: center;
+        ">
+         This piece is about hesitation. For me, putting myself out into the unknown has always been difficult. I’m naturally passive, and leaving my comfort zone never came easy. But growth asks for risk. This work reflects that moment before the step, the space between safety and uncertainty. It’s where I stand, torn between staying where it’s comfortable and moving toward something I’ve never experienced before.
+        </p>
+      </div>
+    </div>

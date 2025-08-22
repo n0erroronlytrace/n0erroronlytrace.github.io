@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FORMWITHOUTVOICE - noerroronlytrace</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      width: 100vw;
+      height: 100vh;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      background-color: white;
+      z-index: 1000;
+    }
+    .logo {
+      height: 23px;
+      width: auto;
+    }
+    .nav-center {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-button {
+      background: none;
+      border: none;
+      font-family: Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #000;
+      padding: 10px 15px;
+      transition: opacity 0.3s;
+    }
+    .nav-button:hover {
+      opacity: 0.7;
+    }
+    .content {
+      margin-top: 120px;
+      padding: 20px;
+    }
+    .project-title {
+      font-family: "Suisse Int'l Bold", Helvetica, Arial, sans-serif;
+      font-size: 36px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 0;
+    }
+    .project-year {
+      font-family: "Suisse Int'l Bold", Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+      color: #000;
+      margin-left: 20px;
+    }
+    .title-container {
+      display: flex;
+      align-items: baseline;
+    }
+    .title-line {
+      border: none;
+      border-top: 1px solid rgba(0, 0, 0, 0.3);
+      margin: 20px 0 0 0;
+      width: 100%;
+    }
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 40px;
+      margin-left: 550px;
+      gap: 15px;
+    }
+    .subtitle-text,
+    .project-button {
+      font-family: "Suisse Int'l Bold", Helvetica, Arial, sans-serif;
+      font-size: 48px;
+      font-weight: bold;
+      color: rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      padding: 8px 16px;
+      transition: color 0.2s, transform 0.2s;
+      letter-spacing: 2px;
+      background: none;
+      border: none;
+      text-align: center;
+    }
+    .subtitle-text:hover,
+    .project-button:hover {
+      color: #000;
+      transform: translateX(10px);
+    }
+    .button-divider {
+      border: none;
+      border-top: 1px solid rgba(0, 0, 0, 0.3);
+      margin: 0;
+      width: 100%;
+    }
+    .hover-image,
+    .hover-image2,
+    .hover-image3,
+    .hover-image4,
+    .hover-image5,
+    .hover-image6 {
+      position: absolute;
+      left: 50px;
+      max-width: 400px;
+      max-height: 400px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+      display: none;
+      animation: fadeOut 0.3s ease;
+      pointer-events: none;
+    }
+    .hover-image { top: 300px; }
+    .hover-image2 { top: 340px; }
+    .hover-image3 { top: 380px; }
+    .hover-image4 { top: 420px; }
+    .hover-image5 { top: 460px; }
+    .hover-image6 { top: 500px; }
+
+    .hover-image.show,
+    .hover-image2.show,
+    .hover-image3.show,
+    .hover-image4.show,
+    .hover-image5.show,
+    .hover-image6.show {
+      opacity: 1;
+      display: block;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .software-tools,
+    .software-tools2,
+    .software-tools3,
+    .software-tools4,
+    .software-tools5,
+    .software-tools6 {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: #000;
+      margin-left: 20px;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: fadeOut 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .software-tools.show,
+    .software-tools2.show,
+    .software-tools3.show,
+    .software-tools4.show,
+    .software-tools5.show,
+    .software-tools6.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="photosformain/noerroronlytracelogo transparent.png" alt="noerroronlytrace Logo" class="logo" />
+    <div class="nav-center">
+      <button class="nav-button" onclick="window.location.href='main.html'">Home</button>
+      <button class="nav-button" onclick="window.location.href='dearth.html'">DEARTH</button>
+    </div>
+    <button class="nav-button">Contact</button>
+  </div>
+
+  <div class="content">
+    <div class="title-container">
+      <h1 class="project-title">FORMWITHOUTVOICE</h1>
+      <span class="project-year">'25</span>
+    </div>
+    <hr class="title-line" />
+
+    <div class="button-container">
+      <div style="display: flex; align-items: center;">
+        <button class="subtitle-text" onmouseenter="showImage()" onmouseleave="hideImage()" onclick="window.location.href='stillinmotion.html'">Still In Motion</button>
+        <span class="software-tools" id="softwareTools">Illustrator, Photoshop</span>
+      </div>
+      <hr class="button-divider" />
+      <div style="display: flex; align-items: center;">
+        <button class="project-button" onmouseenter="showImage2()" onmouseleave="hideImage2()" onclick="window.location.href='onrepeat.html'">On Repeat</button>
+        <span class="software-tools2" id="softwareTools2">Illustrator, Photoshop</span>
+      </div>
+      <hr class="button-divider" />
+      <div style="display: flex; align-items: center;">
+        <button class="project-button" onmouseenter="showImage3()" onmouseleave="hideImage3()" onclick="window.location.href='fil.html'">Floating In Love</button>
+        <span class="software-tools3" id="softwareTools3">Illustrator, Photoshop</span>
+      </div>
+      <hr class="button-divider" />
+      <div style="display: flex; align-items: center;">
+        <button class="project-button" onmouseenter="showImage4()" onmouseleave="hideImage4()" onclick="window.location.href='transformation.html'">Transformation</button>
+        <span class="software-tools4" id="softwareTools4">Illustrator, Photoshop</span>
+      </div>
+      <hr class="button-divider" />
+      <div style="display: flex; align-items: center;">
+        <button class="project-button" onmouseenter="showImage5()" onmouseleave="hideImage5()" onclick="window.location.href='widkicf.html'">What I Didn't Know I Could Feel</button>
+        <span class="software-tools5" id="softwareTools5">Illustrator, Photoshop</span>
+      </div>
+      <hr class="button-divider" />
+      <div style="display: flex; align-items: center;">
+        <button class="project-button" onmouseenter="showImage6()" onmouseleave="hideImage6()" onclick="window.location.href='form.html'">Form</button>
+        <span class="software-tools6" id="softwareTools6">Illustrator, Photoshop</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hover Images -->
+  <img src="photosformain/25.JPG" alt="25" class="hover-image" id="hoverImage" />
+  <img src="photosformain/8.JPG" alt="8" class="hover-image2" id="hoverImage2" />
+  <img src="photosformain/14.JPG" alt="14" class="hover-image3" id="hoverImage3" />
+  <img src="photosformain/18.JPG" alt="18" class="hover-image4" id="hoverImage4" />
+  <img src="photosformain/32.JPG" alt="32" class="hover-image5" id="hoverImage5" />
+  <img src="photosformain/37.JPG" alt="37" class="hover-image6" id="hoverImage6" />
+
+  <!-- Scripts -->
+  <script>
+    function showImage() {
+      document.getElementById('hoverImage').classList.add('show');
+      document.getElementById('softwareTools').classList.add('show');
+    }
+    function hideImage() {
+      document.getElementById('hoverImage').classList.remove('show');
+      document.getElementById('softwareTools').classList.remove('show');
+    }
+    function showImage2() {
+      document.getElementById('hoverImage2').classList.add('show');
+      document.getElementById('softwareTools2').classList.add('show');
+    }
+    function hideImage2() {
+      document.getElementById('hoverImage2').classList.remove('show');
+      document.getElementById('softwareTools2').classList.remove('show');
+    }
+    function showImage3() {
+      document.getElementById('hoverImage3').classList.add('show');
+      document.getElementById('softwareTools3').classList.add('show');
+    }
+    function hideImage3() {
+      document.getElementById('hoverImage3').classList.remove('show');
+      document.getElementById('softwareTools3').classList.remove('show');
+    }
+    function showImage4() {
+      document.getElementById('hoverImage4').classList.add('show');
+      document.getElementById('softwareTools4').classList.add('show');
+    }
+    function hideImage4() {
+      document.getElementById('hoverImage4').classList.remove('show');
+      document.getElementById('softwareTools4').classList.remove('show');
+    }
+    function showImage5() {
+      document.getElementById('hoverImage5').classList.add('show');
+      document.getElementById('softwareTools5').classList.add('show');
+    }
+    function hideImage5() {
+      document.getElementById('hoverImage5').classList.remove('show');
+      document.getElementById('softwareTools5').classList.remove('show');
+    }
+    function showImage6() {
+      document.getElementById('hoverImage6').classList.add('show');
+      document.getElementById('softwareTools6').classList.add('show');
+    }
+    function hideImage6() {
+      document.getElementById('hoverImage6').classList.remove('show');
+      document.getElementById('softwareTools6').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

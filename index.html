@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>noerroronlytrace</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        img {
+            max-width: 400px; /* you can adjust this size */
+            width: 80%;
+            height: auto;
+        }
+    </style>
+    <!-- SVG filter for animated water droplet ripple effect -->
+    <svg style="display:none">
+      <filter id="wavy">
+        <feTurbulence id="turb" baseFrequency="0.01 0.02" numOctaves="2" result="turb" seed="2"/>
+        <feDisplacementMap id="disp" in2="turb" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <style>
+      #logo-img {
+        filter: url(#wavy);
+        transition: opacity 5s linear;
+        max-width: 200px;
+        width: 60%;
+        height: auto;
+      }
+      #logo-img.fade-out {
+        opacity: 0;
+      }
+    </style>
+    <script>
+      window.onload = function() {
+        const img = document.getElementById('logo-img');
+        const disp = document.getElementById('disp');
+        let start = null;
+        const duration = 2000; // 2 seconds for ripple
+        function animateRipple(ts) {
+          if (!start) start = ts;
+          let elapsed = ts - start;
+          // Animate scale from 0 to 40 and back to 0
+          let progress = elapsed / duration;
+          let scale = 0;
+          if (progress < 0.5) {
+            scale = 80 * (progress * 2); // 0 to 80
+          } else if (progress < 1) {
+            scale = 80 * (1 - (progress - 0.5) * 2); // 80 to 0
+          }
+          disp.setAttribute('scale', scale);
+          if (progress < 1) {
+            requestAnimationFrame(animateRipple);
+          } else {
+            disp.setAttribute('scale', 0);
+            setTimeout(() => {
+              img.classList.add('fade-out');
+              setTimeout(() => {
+                window.location.href = 'main.html';
+              }, 5000); // 5 seconds for fade
+            }, 500); // fade out after ripple
+          }
+        }
+        animateRipple();
+      };
+    </script>
+</head>
+<body>
+    <div style="position: relative; display: flex; justify-content: center; align-items: center; height: 100vh; width: 100vw;">
+        <img id="logo-img" src="photosformain/noerroronlytracelogo transparent.png" alt="noerroronlytrace Logo">
+    </div>
+</body>
+</html>

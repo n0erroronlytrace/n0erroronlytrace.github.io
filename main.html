@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main - noerroronlytrace</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      width: 100vw;
+      height: 100vh;
+      font-family: Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      box-sizing: border-box;
+      background-color: white;
+      z-index: 1000;
+    }
+    .logo {
+      height: 23px;
+      width: auto;
+    }
+    .nav-center {
+      display: flex;
+      gap: 30px;
+    }
+    .nav-button {
+      background: none;
+      border: none;
+      font-weight: bold;
+      font-size: 14px;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #000;
+      padding: 10px 15px;
+      transition: opacity 0.3s;
+    }
+    .nav-button:hover {
+      opacity: 0.7;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fade {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    /* WHITE SCREENS */
+    .white-screen, .white-screen-works {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 50vw;
+      height: 100vh;
+      background-color: white;
+      z-index: 600;
+      transform: translateX(100%);
+      box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+      transition: transform 1.2s cubic-bezier(0.77,0,0.175,1);
+    }
+    .white-screen.show, .white-screen-works.show {
+      transform: translateX(0);
+    }
+
+    /* WHITE SCREEN CONTENT */
+    .white-screen-content {
+      position: absolute;
+      top: 80px;
+      left: 40px;
+      width: calc(100% - 80px);
+      font-size: 13px;
+      line-height: 1.8;
+      color: #333;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .white-screen.show .white-screen-content {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .white-screen-content p {
+      margin-bottom: 20px;
+    }
+
+    .white-screen-subtitle {
+      margin-top: 28px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #495057;
+      letter-spacing: 1px;
+    }
+    .white-screen-subtitle-hr {
+      border: none;
+      border-top: 1.5px solid #495057;
+      margin: 0;
+      width: 100%;
+    }
+    .white-screen-fields {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* INQUIRIES */
+    .white-screen-inquiries {
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+    }
+    .white-screen-inquiries-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #495057;
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+    .white-screen-inquiries-email {
+      font-size: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .white-screen-instagram {
+      position: absolute;
+      right: 40px;
+      bottom: 40px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #000;
+      text-decoration: none;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .white-screen-instagram:hover {
+      color: #adb5bd;
+      text-decoration: underline;
+      transform: scale(1.08) translateY(-2px);
+    }
+
+    /* CLOSE BUTTONS */
+    .white-screen-close, .white-screen-works-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      border: none;
+      background: white;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .white-screen-close:hover, .white-screen-works-close:hover {
+      color: #adb5bd;
+      transform: scale(1.15);
+    }
+
+    /* WORKS SECTION */
+    .white-screen-works-content {
+      position: absolute;
+      top: 80px;
+      left: 40px;
+      width: calc(100% - 80px);
+      font-size: 13px;
+      line-height: 1.8;
+      color: #333;
+    }
+    .white-screen-works-row {
+      display: flex;
+      gap: 40px;
+      margin-top: 28px;
+    }
+    .white-screen-works-col {
+      flex: 1;
+    }
+    .white-screen-works-projects,
+    .white-screen-works-exhibition {
+      font-size: 14px;
+      font-weight: bold;
+      color: #495057;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .white-screen-works-projects-hr,
+    .white-screen-works-exhibition-hr {
+      border: none;
+      border-top: 1.5px solid #495057;
+      width: 100%;
+    }
+
+    /* EXHIBITION LIST */
+    .exhibition-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+    .exhibition-btn {
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-weight: bold;
+      color: #495057;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: color 0.2s, text-decoration 0.2s;
+    }
+    .exhibition-btn:hover {
+      color: #222;
+      text-decoration: underline;
+    }
+    .exhibition-year {
+      font-size: 13px;
+      font-weight: bold;
+      color: #495057;
+      margin-left: 16px;
+      white-space: nowrap;
+    }
+
+    /* MAIN LANDING */
+    .main-text {
+      font-family: "Gunterz Black", Gunterz, Helvetica, Arial, sans-serif;
+      font-weight: bold;
+      font-size: 75px;
+      text-align: center;
+      color: #000;
+      white-space: nowrap;
+      animation: fade 3s ease-in-out infinite;
+      margin-top: 350px; /* Increased spacing from header */
+      margin-bottom: 25px; /* Reduced spacing for subtitle */
+    }
+    .subtitle {
+      font-size: 14px;
+      text-align: center;
+      color: #333;
+      max-width: 800px;
+      margin: 450px auto 400px;
+      line-height: 2.2;
+    }
+
+    /* COPYRIGHT */
+    .copyright {
+      font-size: 14px;
+      opacity: 0.6;
+      text-align: center;
+      margin: 60px 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Quick Info -->
+  <div class="white-screen">
+    <button class="white-screen-close" onclick="closeWhiteScreen()" aria-label="Close">&#8592;</button>
+    <div class="white-screen-content">
+      <p>I am a graphic designer currently studying Communication Design at Emily Carr University of Art + Design. Born in Victoria and raised between Vancouver and South Korea, I have always existed between two cultures that often felt entirely distinct. This duality has shaped both my identity and my creative practices, allowing myself to explore the tensions that exist within liminal spaces.</p>
+      <p>My work centers on emotional bonds and the invisible pull between stillness and growth. I see art as a process of observing and uncovering. It is my way of pausing in a world that feels too fast, of creating space for emotional connection. Through my practice, I experiment with a variety of materials and processes, seeking to translate these intangible states into visual experiences.</p>
+      <p>For me, design is more than a method of making; it is a practice of slowing down, observing, and building deeper relationships with myself, and sharing viewers the same experience. Each project becomes an opportunity to explore new ways of seeing while staying true to the core of my visual language.</p>
+      <div class="white-screen-subtitle">Touched Fields</div>
+      <hr class="white-screen-subtitle-hr">
+      <div class="white-screen-fields">
+        <div>Branding</div>
+        <div>UI/UX</div>
+        <div>Packaging Design</div>
+        <div>Graphic Design</div>
+        <div>Webflow</div>
+        <div>Book Design</div>
+      </div>
+    </div>
+    <div class="white-screen-inquiries">
+      <div class="white-screen-inquiries-title">For Inquiries</div>
+      <div class="white-screen-inquiries-email">noerroronlytrace@gmail.com</div>
+    </div>
+    <a class="white-screen-instagram" href="https://www.instagram.com/noerroronlytrace/" target="_blank" rel="noopener">@noerroronlytrace</a>
+  </div>
+
+  <!-- Works -->
+  <div class="white-screen-works" id="whiteScreenWorks">
+    <button class="white-screen-works-close" onclick="closeWorksScreen()" aria-label="Close">&#8592;</button>
+    <div class="white-screen-works-content">
+      <div class="white-screen-works-row">
+        <div class="white-screen-works-col">
+          <div class="white-screen-works-projects">Projects</div>
+          <hr class="white-screen-works-projects-hr">
+        </div>
+        <div class="white-screen-works-col">
+          <div class="white-screen-works-exhibition">Exhibition</div>
+          <hr class="white-screen-works-exhibition-hr">
+          <div class="exhibition-row">
+            <button class="exhibition-btn" onclick="window.location.href='formwithoutvoice.html'">FORMWITHOUTVOICE</button>
+            <span class="exhibition-year">2025</span> 
+          </div>
+          <div class="exhibition-row">
+            <button class="exhibition-btn" onclick="window.location.href='dearth.html'">투명인간 이동희 (Dearth)</button>
+            <span class="exhibition-year">2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <img src="photosformain/noerroronlytracelogo transparent.png" alt="noerroronlytrace Logo" class="logo">
+    <div class="nav-center">
+      <button class="nav-button" onclick="toggleWhiteScreen()">Quick Info</button>
+      <button class="nav-button" onclick="toggleWorksScreen()">Works</button>
+    </div>
+    <button class="nav-button">Contact</button>
+  </div>
+
+  <!-- Landing Text -->
+  <div class="main-text" id="mainText">One Trace Is Enough</div>
+  <div class="subtitle">
+    A brand, a movement, and a declaration that rejects the pressure of perfectionism and embraces the process. Founded on the belief that creativity should not be hindered by the fear of failure, but encourage to simply trace a thought or a feeling
+  </div>
+
+  <div class="copyright">© noerroronlytrace. All rights reserved.</div>
+
+  <script>
+    const mainText = document.getElementById('mainText');
+    const header = document.querySelector('.header');
+    function checkMainTextVisibility() {
+      const mainTextRect = mainText.getBoundingClientRect();
+      const headerHeight = header.offsetHeight;
+      if (mainTextRect.top < headerHeight) {
+        mainText.style.opacity = 0;
+      } else {
+        mainText.style.opacity = 1;
+      }
+    }
+    window.addEventListener('scroll', checkMainTextVisibility);
+    document.addEventListener('DOMContentLoaded', checkMainTextVisibility);
+
+    function toggleWhiteScreen() {
+      const whiteScreen = document.querySelector('.white-screen');
+      const worksScreen = document.getElementById('whiteScreenWorks');
+      worksScreen.classList.remove('show');
+      whiteScreen.classList.toggle('show');
+    }
+    function toggleWorksScreen() {
+      const worksScreen = document.getElementById('whiteScreenWorks');
+      const whiteScreen = document.querySelector('.white-screen');
+      whiteScreen.classList.remove('show');
+      worksScreen.classList.toggle('show');
+    }
+    function closeWhiteScreen() {
+      document.querySelector('.white-screen').classList.remove('show');
+    }
+    function closeWorksScreen() {
+      document.getElementById('whiteScreenWorks').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
